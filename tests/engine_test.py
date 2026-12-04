@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     botracked is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,7 @@ from unittest import TestCase, main
 from unittest.mock import MagicMock, patch
 
 from ats_utilities.base.setup.bundle import BaseBundle
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.logger.ilogger import ILogger
 from ats_utilities.option.imanager import IOptionManager
 
@@ -36,10 +36,10 @@ from botracked.infrastructure.gui.igui import IGUI
 from botracked.setup.bundle import BotrackedBundle
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = 'Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>'
+__copyright__ = 'Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/botracked/blob/dev/LICENSE'
-__version__ = '1.0.2'
+__version__ = '1.0.3'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -84,20 +84,18 @@ class BotrackedTest(TestCase):
         )
 
     @patch('ats_utilities.base.engine.Base.__init__', return_value=None)
-    @patch('ats_utilities.base.engine.Base.get_context')
+    @patch('ats_utilities.base.engine.Base.get_bundle')
     def test_engine_process_success_and_failure(
-        self, mock_get_context: MagicMock, mock_base_init: MagicMock
+        self, mock_get_bundle: MagicMock, mock_base_init: MagicMock
     ) -> None:
         '''
             Verifies successful and failing CLI returncode paths.
 
-            :param mock_get_context: Mocked context provider.
+            :param mock_get_bundle: Mocked bundle provider.
             :param mock_base_init: Mocked base class constructor.
             :exceptions: None.
         '''
-        mock_ctx = MagicMock()
-        mock_ctx.logger = self._mock_logger
-        mock_get_context.return_value = mock_ctx
+        mock_get_bundle.return_value = self._mock_base
 
         self._mock_cli.run.return_value = {
             'returncode': 0,
@@ -130,20 +128,18 @@ class BotrackedTest(TestCase):
             mock_out.assert_called()
 
     @patch('ats_utilities.base.engine.Base.__init__', return_value=None)
-    @patch('ats_utilities.base.engine.Base.get_context')
+    @patch('ats_utilities.base.engine.Base.get_bundle')
     def test_engine_unexpected_init_exception(
-        self, mock_get_context: MagicMock, _mock_base_init: MagicMock
+        self, mock_get_bundle: MagicMock, _mock_base_init: MagicMock
     ) -> None:
         '''
             Verifies handling of unexpected initialization exception.
 
-            :param mock_get_context: Mocked context provider.
+            :param mock_get_bundle: Mocked bundle provider.
             :param _mock_base_init: Mocked base constructor.
             :exceptions: None.
         '''
-        mock_ctx = MagicMock()
-        mock_ctx.logger = self._mock_logger
-        mock_get_context.return_value = mock_ctx
+        mock_get_bundle.return_value = self._mock_base
 
         with patch(
             'botracked.setup.validator.BotrackedBundleValidator.validate',
@@ -154,20 +150,18 @@ class BotrackedTest(TestCase):
             mock_out.assert_called()
 
     @patch('ats_utilities.base.engine.Base.__init__', return_value=None)
-    @patch('ats_utilities.base.engine.Base.get_context')
+    @patch('ats_utilities.base.engine.Base.get_bundle')
     def test_engine_cli_exceptions(
-        self, mock_get_context: MagicMock, _mock_base_init: MagicMock
+        self, mock_get_bundle: MagicMock, _mock_base_init: MagicMock
     ) -> None:
         '''
             Verifies ATS and generic exception handling during process.
 
-            :param mock_get_context: Mocked context provider.
+            :param mock_get_bundle: Mocked bundle provider.
             :param _mock_base_init: Mocked base constructor.
             :exceptions: None.
         '''
-        mock_ctx = MagicMock()
-        mock_ctx.logger = self._mock_logger
-        mock_get_context.return_value = mock_ctx
+        mock_get_bundle.return_value = self._mock_base
 
         engine = Botracked(self._bundle)
         self._mock_cli.run.side_effect = ATSValueError('bad opt')
