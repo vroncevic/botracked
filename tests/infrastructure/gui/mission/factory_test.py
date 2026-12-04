@@ -4,7 +4,7 @@
 Module
     factory_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     botracked is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -33,10 +33,10 @@ from botracked.infrastructure.gui.mission.status.isection import IMissionStatusS
 from botracked.infrastructure.gui.mission.toolbar.isection import IMissionToolbarSection
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = 'Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>'
+__copyright__ = 'Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/botracked/blob/dev/LICENSE'
-__version__ = '1.0.2'
+__version__ = '1.0.3'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -49,7 +49,7 @@ class MissionPanelFactoryTest(TestCase):
     @patch('botracked.infrastructure.gui.mission.panel.Label')
     def test_create_and_version(self, _lbl_cls: MagicMock) -> None:
         '''
-            Verifies create produces MissionPanelProvides and version 1.0.2.
+            Verifies create produces MissionPanelProvides and version 1.0.3.
 
             :param _lbl_cls: Patched Label class.
             :exceptions: None.
@@ -63,7 +63,7 @@ class MissionPanelFactoryTest(TestCase):
         )
         provides = MissionPanelFactory.create(deps)
         self.assertIsInstance(provides.panel, IMissionPanel)
-        self.assertEqual(MissionPanelFactory.get_version(), '1.0.2')
+        self.assertEqual(MissionPanelFactory.get_version(), '1.0.3')
 
 
 if __name__ == '__main__':

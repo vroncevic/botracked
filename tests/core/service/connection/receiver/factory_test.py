@@ -4,7 +4,7 @@
 Module
     factory_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     botracked is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -32,10 +32,10 @@ from botracked.core.service.connection.receiver.protocol.ireceiver import IByteR
 from botracked.core.service.connection.worker.task.itask import IWorkerTask
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = 'Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>'
+__copyright__ = 'Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/botracked/blob/dev/LICENSE'
-__version__ = '1.0.2'
+__version__ = '1.0.3'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -62,7 +62,7 @@ class ReceiverFactoryTest(TestCase):
         self.assertIsInstance(prov.receiver, IByteReceiver)
         self.assertIsInstance(prov.worker_task, IWorkerTask)
         self.assertIs(prov.receiver, prov.worker_task)
-        self.assertEqual(ReceiverFactory.get_version(), '1.0.2')
+        self.assertEqual(ReceiverFactory.get_version(), '1.0.3')
 
 
 if __name__ == '__main__':
