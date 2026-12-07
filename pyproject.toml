@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "botracked"
-version = "1.0.3"
+version = "1.0.4"
 description = "Tracked Robot Navigation Cockpit, Telemetry Monitor and Mission Scripting Suite."
 readme = { file = "README.md", content-type = "text/markdown" }
 license = "GPL-3.0-or-later"

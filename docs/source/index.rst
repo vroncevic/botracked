@@ -919,7 +919,7 @@ More documentation and info at
 📄 Copyright and licence
 -------------------------
 
-Copyright (C) 2027 by `vroncevic.github.io/botracked <https://vroncevic.github.io/botracked>`_
+Copyright (C) 2026 - 2027 by `vroncevic.github.io/botracked <https://vroncevic.github.io/botracked>`_
 
 **botracked** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

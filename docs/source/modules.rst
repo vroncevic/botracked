@@ -5,4 +5,3 @@ botracked
    :maxdepth: 4
 
    botracked
-   main
