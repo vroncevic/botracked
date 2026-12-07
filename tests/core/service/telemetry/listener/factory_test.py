@@ -39,7 +39,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = 'Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/botracked/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -71,7 +71,7 @@ class TelemetryListenerFactoryTest(TestCase):
             )
         )
         self.assertIsInstance(rx_provisions.listener, ITelemetryListener)
-        self.assertEqual(TelemetryListenerFactory.get_version(), '1.0.3')
+        self.assertEqual(TelemetryListenerFactory.get_version(), '1.0.4')
 
 
 if __name__ == '__main__':

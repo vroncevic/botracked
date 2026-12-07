@@ -27,10 +27,10 @@ from sys import path
 path.insert(0, abspath('../../'))
 
 project: str = 'botracked'
-project_copyright: str = '2026, Vladimir Roncevic <elektron.ronca@gmail.com>'
+project_copyright: str = '2027, Vladimir Roncevic <elektron.ronca@gmail.com>'
 author: str = 'Vladimir Roncevic <elektron.ronca@gmail.com>'
-version: str = '1.0.3'
-release: str = 'https://github.com/vroncevic/botracked/releases'
+version: str = '1.0.4'
+release: str = '1.0.4'
 extensions: list[str] = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode']
 templates_path: list[str] = ['_templates']
 source_suffix: str = '.rst'
